@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone - Player de Música Completo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <span>MusicPlayer</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active" data-tab="home"><i class="fas fa-home"></i> <span>Início</span></li>
+                    <li data-tab="search"><i class="fas fa-search"></i> <span>Buscar</span></li>
+                    <li data-tab="library"><i class="fas fa-book"></i> <span>Biblioteca</span></li>
+                </ul>
+            </nav>
+            <div class="playlist-menu">
+                <h4><i class="fas fa-plus"></i> <span>Criar Playlist</span></h4>
+                <h4><i class="fas fa-heart"></i> <span>Músicas Curtidas</span></h4>
+            </div>
+            <div class="genre-filters">
+                <h4>Gêneros</h4>
+                <button class="genre-btn active" data-genre="all">Todos</button>
+                <button class="genre-btn" data-genre="sertanejo">Sertanejo</button>
+                <button class="genre-btn" data-genre="funk">Funk</button>
+                <button class="genre-btn" data-genre="pop">Pop</button>
+                <button class="genre-btn" data-genre="rock">Rock</button>
+                <button class="genre-btn" data-genre="eletronica">Eletrônica</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="nav-arrows">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="user-menu">
+                    <button class="upgrade-btn">Atualizar plano</button>
+                    <button class="user-btn"><i class="fas fa-user"></i> Usuário</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <div id="home-tab" class="tab-content active">
+                    <h1>Player de Música</h1>
+                    
+                    <!-- Player Atual -->
+                    <div class="current-player">
+                        <div class="current-album">
+                            <img id="currentCover" src="images/ceu-explica.jpg" alt="Capa">
+                        </div>
+                        <div class="current-info">
+                            <h3 id="currentTitle">Céu Explica Tudo</h3>
+                            <p id="currentArtist">Henrique</p>
+                        </div>
+                        <div class="player-controls">
+                            <button class="ctrl-btn" id="shuffleBtn"><i class="fas fa-random"></i></button>
+                            <button class="ctrl-btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+                            <button class="ctrl-btn play-pause" id="playPauseBtn"><i class="fas fa-play"></i></button>
+                            <button class="ctrl-btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+                            <button class="ctrl-btn" id="repeatBtn"><i class="fas fa-redo-alt"></i></button>
+                        </div>
+                        <div class="progress-section">
+                            <span id="currentTime">0:00</span>
+                            <div class="progress-bar" id="progressBar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span id="duration">0:00</span>
+                        </div>
+                        <div class="volume-control">
+                            <i class="fas fa-volume-up"></i>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+
+                    <!-- Destaques -->
+                    <div class="featured-section">
+                        <h2>Destaques da Semana</h2>
+                        <div class="featured-grid" id="featuredGrid"></div>
+                    </div>
+
+                    <!-- Playlist Completa -->
+                    <div class="playlist-section">
+                        <h2>Playlist Completa</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar música...">
+                        </div>
+                        <div class="playlist" id="playlist"></div>
+                    </div>
+                </div>
+
+                <div id="search-tab" class="tab-content">
+                    <h1>Buscar Músicas</h1>
+                    <div class="search-page">
+                        <div class="search-box-large">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="globalSearch" placeholder="O que você quer ouvir?">
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </div>
+
+                <div id="library-tab" class="tab-content">
+                    <h1>Sua Biblioteca</h1>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <i class="fas fa-music"></i>
+                            <h3 id="totalSongs">0</h3>
+                            <p>Músicas</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h3 id="totalDuration">0h</h3>
+                            <p>Duração Total</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-heart"></i>
+                            <h3 id="likedSongs">0</h3>
+                            <p>Curtidas</p>
+                        </div>
+                    </div>
+                    <div class="favorites-section">
+                        <h2>Músicas Curtidas</h2>
+                        <div id="favoritesList" class="favorites-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
